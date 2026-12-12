@@ -27,7 +27,7 @@ def _env(name: str, default: str) -> str:
 #: nothing keeping them in step. Test what you ship.
 BASE_URL = _env(
     "RF_BASE_URL",
-    "http://localhost/emergex-group-55/Richfield%20accommodation%20interface",
+    "http://localhost/emergex-group-55/RichfieldAccommodationInterface",
 ).rstrip("/")
 
 
@@ -166,7 +166,7 @@ WAIT_UNTIL = _env("RF_WAIT_UNTIL", "domcontentloaded")
 #: Set RF_APP_DIR if the application lives somewhere else.
 APP_DIR = _env(
     "RF_APP_DIR",
-    r"C:\xampp\htdocs\emergex-group-55\Richfield accommodation interface",
+    r"C:\xampp\htdocs\emergex-group-55\RichfieldAccommodationInterface",
 )
 # Must be the same copy BASE_URL points at, or the fallback tests would
 # move a configuration file the served site is not reading.
