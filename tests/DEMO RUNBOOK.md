@@ -1,7 +1,8 @@
 # EMERGEX — 5-minute demo runbook
 
 For the presentation. Total running time of the three commands below is
-**under 90 seconds**, which leaves you three and a half minutes to talk.
+**about three minutes**, which leaves you two minutes to talk. The running
+is scenery; what you say over it is the presentation.
 
 Do not run the full suite live. It takes eight to nine minutes and there is
 nothing to say for most of it.
@@ -45,32 +46,40 @@ instead of after six minutes of misleading results."
 
 ---
 
-### 2 · Run one test layer on its own — about 19 seconds
+### 2 · Run three test layers — about 65 seconds
 
 ```powershell
-pytest -m security
+pytest -m "logic or security or regression" -v
 ```
 
 **Say while it runs:** "The test level is a marker on each test, not a
-folder. So I can run the whole security layer by name — and notice the tests
-come from four different files. A security test that lives in the search file
-is still part of the security layer."
+folder, so I can run any layer by name — and the tests come from several
+different files. A security test that lives in the search file is still part
+of the security layer."
 
-**Point at this line when it appears:**
-`collected 230 items / 188 deselected / 42 selected`
+"Logic is the cost calculator. Business rule BR-13 says a discount applies to
+rent only, never to the deposit or the admin fee — so I read the deposit
+under all three payment plans and require all three to be identical. That
+holds whatever the rent is."
 
-**Say:** "230 is every execution in the suite. 42 are the security ones. That
-42 is executions of 19 test functions — the difference is parameterisation,
-one function run against six different injection payloads."
+"Security posts directly to the server rather than driving the browser. That
+matters: two of our seven defects were in dropdown fields, so no amount of
+clicking could have reached them. Client-side validation is a usability
+feature, never a security control, because the attacker chooses the client."
 
-**Expected:** `42 passed, 188 deselected`
+"Regression is the layer that earned itself. When we corrected the seven
+defects, enforcing one rule turned thirty unrelated tests red within
+minutes — one change, thirty reports, one cause."
+
+**Point at the deselected count when it appears.** That is pytest selecting
+by marker out of the full 230 executions.
 
 ---
 
-### 3 · Watch it drive the browser — about 45 seconds
+### 3 · Watch it drive the browser — about 95 seconds
 
 ```powershell
-pytest "suites/06-e2e/test_journeys.py::test_the_complete_journey_from_search_to_a_stored_request" --headed --slowmo 400
+pytest -m e2e --headed --slowmo 1000
 ```
 
 A real Chrome window opens and drives itself. **This is the one they will
@@ -82,7 +91,7 @@ Then it queries MySQL directly to confirm the request was stored with both
 rooms linked to it — because a confirmation page would print the same words
 whether or not the insert actually succeeded."
 
-**Expected:** `1 passed`
+**Expected:** `5 passed`
 
 ---
 
