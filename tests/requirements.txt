@@ -1,6 +1,8 @@
-pytest==8.3.4
-pytest-playwright==0.6.2
-pytest-html==4.1.1
-playwright==1.49.1
-requests==2.32.3
-PyMySQL==1.1.1
+# Minimum versions, not exact pins: the old exact pins (playwright==1.49.1)
+# pulled in a greenlet that will not build on Python 3.14.
+pytest>=8.3.4,<10
+pytest-playwright>=0.6.2
+pytest-html>=4.1.1
+playwright>=1.49.1
+requests>=2.32.3
+PyMySQL>=1.1.1
